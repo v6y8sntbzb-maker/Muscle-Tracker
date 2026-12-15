@@ -44,7 +44,7 @@ nav{display:none}
 <section id="progress" class="hidden"><h3>Deine Fortschrittsanalyse</h3><div class="grid"><div class="stat"><strong id="pcount">0</strong><small>Einheiten insgesamt</small></div><div class="stat"><strong id="pvolume">0</strong><small>Trainingsvolumen (kg)</small></div></div><div class="card"><h3>Trainingshäufigkeit je Muskel</h3><div id="bars"></div></div><div class="card"><h3>Persönliche Bestleistung</h3><div id="records"></div></div></section></main>
 <nav><button data-p="home">⌂<br>Start</button><button data-p="calendar">▦<br>Kalender</button><button data-p="log">＋<br>Eintragen</button><button data-p="exercises">♧<br>Übungen</button><button data-p="progress">↗<br>Analyse</button></nav>
 <script>
-const groups=[['Brust','🏋️','Bankdrücken · Schrägbank · Butterfly · Liegestütze'],['Rücken','🧗','Klimmzüge · Latzug · Rudern · Kreuzheben'],['Bizeps','💪','Langhantel-Curls · Hammercurls · Konzentrationscurls'],['Trizeps','💪','Pushdowns · French Press · Dips'],['Schultern','🏋️','Schulterdrücken · Seitheben · Reverse Flys'],['Bauch','🔥','Crunches · Beinheben · Plank'],['Oberschenkel','🦵','Kniebeugen · Beinpresse · Beinstrecker'],['Beinbeuger','🦵','Bein-Curls · Rumänisches Kreuzheben'],['Gesäß','🍑','Hip Thrusts · Glute Bridge'],['Waden','🦵','Wadenheben stehend · sitzend'],['Unterarme','✊','Handgelenkcurls · Reverse Curls · Farmer’s Walk']];
+const groups=[['Brust','🏋️','Bankdrücken · Schrägbank · Butterfly · Liegestütze'],['Rücken','🧗','Klimmzüge · Latzug · Rudern · Kreuzheben'],['Bizeps','💪','Langhantel-Curls · Hammercurls · Konzentrationscurls'],['Trizeps','💪','Pushdowns · French Press · Dips'],['Schultern','🏋️','Schulterdrücken · Seitheben · Reverse Flys'],['Bauch','🔥','Crunches · Beinheben · Plank'],['Oberschenkel','🦵','Kniebeugen · Beinpresse · Beinstrecker'],['Beinbeuger','🦵','Bein-Curls · Rumänisches Kreuzheben'],['Gesäß','🍑','Hip Thrusts · Glute Bridge'],['Waden','🦵','Wadenheben stehend · Wadenheben sitzend'],['Unterarme','✊','Handgelenkcurls · Reverse Curls · Farmer’s Walk']];
 let data=JSON.parse(localStorage.getItem('muscleTrackerData')||'[]'),chosen=[],monthDate=new Date(),selected=new Date();const $=id=>document.getElementById(id),iso=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')},fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'});
 function page(p){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==p));document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('active',b.dataset.p===p));if(p==='calendar')calendar();if(p==='progress')progress()}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>page(b.dataset.p));
@@ -103,7 +103,7 @@ const exerciseDescriptions={
 'Hip Thrusts':'Das Becken mit Druck über die Fersen nach oben strecken.',
 'Glute Bridge':'In Rückenlage das Becken anheben und das Gesäß bewusst anspannen.',
 'Wadenheben stehend':'Die Fersen maximal anheben und langsam tief absenken.',
-'sitzend':'Im Sitzen die Fersen gegen den Widerstand anheben.',
+'Wadenheben sitzend':'Im Sitzen die Fersen gegen den Widerstand anheben.',
 'Handgelenkcurls':'Die Handgelenke mit abgestützten Unterarmen beugen.',
 'Reverse Curls':'Die Hantel im Obergriff durch Beugen der Ellbogen anheben.',
 'Farmer’s Walk':'Mit zwei schweren Hanteln aufrecht und kontrolliert gehen.'
