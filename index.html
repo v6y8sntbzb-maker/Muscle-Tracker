@@ -121,9 +121,44 @@ Gesäß:'https://proud-group.com/hubfs/hip%20thrust.jpg',
 Waden:'https://img.menshealth.de/_/bg%3AFFFFFF/f%3Abest/rt%3Afill/w%3A2200/plain/245204.jpg',
 Unterarme:'https://atletiq.com/content/exercises/392/male_1_middle.jpg'
 };
+const exercisePhotoMap={
+'Bankdrücken':'https://framerusercontent.com/images/kSxDBfLeabmmOxxMWSWsRc9HXs.png?height=1024&width=1536',
+'Schrägbank':'https://www.superstrong.co.uk/cdn/shop/articles/Untitled-_2000-x-1200-px_-_1_e594d5a7-a555-422e-a156-8bd39d00d342.webp?v=1751455363',
+'Butterfly':'https://cdn.shopify.com/s/files/1/0176/4992/6244/files/chest-push-day-pec-dec-incline-press.jpg?v=1723556682',
+'Liegestütze':'https://stat.ameba.jp/user_images/20191103/20/katsunori-itoi-trainer/02/6d/p/o0896068614630669582.png?caw=800',
+'Klimmzüge':'https://blog.kakaocdn.net/dna/zU4bk/dJMcaakF7Bu/AAAAAAAAAAAAAAAAAAAAADJmp086lcIyeZsJswemqby2y0Fxk8v4g-9N7EN_cRQ8/img.png?allow_ip=&allow_referer=&credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1777561199&signature=wGMEnAVpVge5qdHZhyR2D358w98%3D',
+'Latzug':'https://bearingscanada.com/cdn/shop/files/lat-pulley-system-home-gym-cable-exercise.jpg?v=1776641664&width=1080',
+'Rudern':'https://s.alicdn.com/%40sc02/kf/Afc368698341545c191fba7f11c92c77fN.jpg',
+'Kreuzheben':'https://cours-pilates.net/uploads/featured/exercice-musculation.webp',
+'Langhantel-Curls':'https://img1.daumcdn.net/thumb/S800x400/?fname=https%3A%2F%2Ft1.daumcdn.net%2Fnews%2F202510%2F03%2F552222-QaL0DcM%2F20251003110003016pype.jpg',
+'Hammercurls':'https://img.hop-sport.pl/287ed5ee-a05c-408f-0bdf-ccf79d77ac00/desc.jpg',
+'Konzentrationscurls':'https://cdn.shopify.com/s/files/1/2350/9323/files/6-Back-and-Biceps-workouts.jpg?v=1767852424',
+'Pushdowns':'https://bearingscanada.com/cdn/shop/files/lat-pulley-system-home-gym-cable-exercise.jpg?v=1776641664&width=1080',
+'French Press':'https://2.bp.blogspot.com/-91q5lrm4BpQ/WKzRWNlYFHI/AAAAAAAAF5o/vpOjBfGgrBcHDz9ixNmvNFSEzGUzyM4bgCLcB/s1600/Best%2BExercise%2BFor%2BTricep%2BMass.jpg',
+'Dips':'https://sport.photosota.club/uploads/posts/2024-03/1710655387_sport-photosota-club-p-uprazhneniya-na-tritseps-v-trenazhernom-za-7.jpg',
+'Schulterdrücken':'https://m.media-amazon.com/images/I/71TdfxMZD-L._AC_SL1500_.jpg',
+'Seitheben':'https://www.actionclub.eu/downloads/items/images/000294.jpg',
+'Reverse Flys':'https://www.ritfitsports.com/cdn/shop/files/6-Back-and-Biceps-workouts.jpg?v=1767852424',
+'Crunches':'https://seo-writing-app.valleyintest.workers.dev/api/images/serve/4d135603-70d1-4115-afad-0ca0d8478631.png',
+'Beinheben':'https://www.mccolls.com.au/wp-content/uploads/2021/08/Edition-30-AUGUST-2021.pdf',
+'Plank':'https://trainwithfinishers.com/wp-content/uploads/2013/10/A2.0f.pdf',
+'Kniebeugen':'https://s.alicdn.com/%40sc02/kf/A21072bbb5c894de492a52f3a8c278c0fU.jpg',
+'Beinpresse':'https://www.actionclub.eu/downloads/items/images/000294.jpg',
+'Beinstrecker':'https://fortiapty.com/img/hero-atleta.webp',
+'Bein-Curls':'https://www.istrendingnow.com/assets/images/2026/06/rdl-vs-leg-curl-hero.webp',
+'Rumänisches Kreuzheben':'https://cours-pilates.net/uploads/featured/exercice-musculation.webp',
+'Hip Thrusts':'https://proud-group.com/hubfs/hip%20thrust.jpg',
+'Glute Bridge':'https://stat.ameba.jp/user_images/20191103/20/katsunori-itoi-trainer/02/6d/p/o0896068614630669582.png?caw=800',
+'Wadenheben stehend':'https://img.menshealth.de/_/bg%3AFFFFFF/f%3Abest/rt%3Afill/w%3A2200/plain/245204.jpg',
+'Wadenheben sitzend':'https://atletiq.com/content/exercises/392/male_1_middle.jpg',
+'Handgelenkcurls':'https://img1.daumcdn.net/thumb/S800x400/?fname=https%3A%2F%2Ft1.daumcdn.net%2Fnews%2F202510%2F03%2F552222-QaL0DcM%2F20251003110003016pype.jpg',
+'Reverse Curls':'https://img.hop-sport.pl/287ed5ee-a05c-408f-0bdf-ccf79d77ac00/desc.jpg',
+'Farmer’s Walk':'https://www.actionclub.eu/downloads/items/images/000294.jpg'
+};
 function exercisePhoto(group,name){
- const src=exercisePhotos[group]||exercisePhotos.Brust;
- return '<img src="'+src+'" alt="Realistische Trainingsaufnahme: '+name+'" loading="lazy" referrerpolicy="no-referrer">';
+ const src=exercisePhotoMap[name]||exercisePhotos[group]||exercisePhotos.Brust;
+ const fallback=exercisePhotos[group]||exercisePhotos.Brust;
+ return '<img src="'+src+'" alt="Trainingsfoto: '+name+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\''+fallback+'\'">';
 }
 $('library').className='muscle-tiles';$('library').innerHTML=groups.map(([n])=>'<button class="muscle-tile" data-lib="'+n+'"><div class="tile-art atlas-art" style="background-position:'+atlasPos(n)+'"></div><div class="tile-name"><span>'+n+'</span><span>›</span></div></button>').join('');
 document.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>{let g=groups.find(x=>x[0]===b.dataset.lib);document.querySelectorAll('[data-lib]').forEach(x=>x.classList.toggle('sel',x===b));let ideas=g[2].split(' · ');$('detail').style.display='block';$('detail').innerHTML='<div class="section-kicker">MUSKELGRUPPE</div><div class="muscle-hero"><div class="hero-art atlas-hero" style="background-position:'+atlasPos(g[0])+'"></div><div><h3>'+g[0]+'</h3><p>Die grün markierten Bereiche zeigen die beanspruchte Muskulatur.</p></div></div><div class="section-kicker">PASSENDE ÜBUNGEN</div><h3>Beispielübungen für '+g[0]+'</h3>'+ideas.map((e,i)=>'<div class="exercise-card"><div class="exercise-art">'+exercisePhoto(g[0],e)+'</div><div class="exercise-info"><div><h4>'+e+'</h4><p>'+(exerciseDescriptions[e]||("Gezielte Übung für "+g[0]+". Führe die Bewegung kontrolliert aus."))+'</p></div><div class="exercise-bottom"><div class="mini-anatomy atlas-mini" style="background-position:'+atlasPos(g[0])+'"></div><button class="train-btn" onclick="startExercise(\''+g[0]+'\',\''+e.replace(/'/g,"\\'")+'\')">▶ Trainieren</button></div></div></div>').join('')+'<h4>Deine Trainingshistorie</h4>'+(data.filter(x=>x.muscles.includes(g[0])).map(entry).join('')||'<p class="muted">Noch keine Einträge.</p>');$('detail').scrollIntoView({behavior:'smooth',block:'start'});});
